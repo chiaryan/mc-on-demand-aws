@@ -48,6 +48,6 @@ resource aws_lambda_function_url main {
   cors {
     allow_origins = [ "*" ]
     allow_methods = [ "GET", "POST" ]
-    allow_headers = [ "Content-Type" ]
+    allow_headers = [ "content-type" ]
   }
 }
