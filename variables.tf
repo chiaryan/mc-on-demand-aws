@@ -14,3 +14,14 @@ variable "itzg_env" {
     EULA = true
   }
 }
+
+
+variable "cpu" {
+  type = number
+  default = 1
+}
+
+variable "memory" {
+  type = number
+  default = 4
+}

@@ -1,5 +1,10 @@
 resource aws_ecs_cluster main {
   name = "mc-${random_id.main.hex}"
+  
+  setting {
+    name  = "containerInsights"
+    value = "enabled"
+  }
 }
 
 module "ecs_container_definition" {
@@ -37,8 +42,8 @@ resource aws_ecs_task_definition main {
   requires_compatibilities = [ "FARGATE" ]
   network_mode = "awsvpc"
   
-  cpu = 2*1024
-  memory = 6*1024
+  cpu = var.cpu*1024
+  memory = var.memory*1024
   
   container_definitions = jsonencode([module.ecs_container_definition.container_definition])
 
